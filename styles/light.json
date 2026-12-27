@@ -1,0 +1,14 @@
+{
+  "name": "light",
+  "window": "#EEF1F5", "window_border": "#C3CBD6",
+  "text": "#1F2937", "text_strong": "#0F172A", "text_muted": "#566375",
+  "panel": "#FFFFFF", "panel_border": "#D5DBE4",
+  "tab": "#EEF1F5", "tab_selected": "#FFFFFF",
+  "input": "#FFFFFF", "input_focus": "#FFFFFF", "input_border": "#BFC8D4",
+  "popup": "#FFFFFF", "dialog": "#EEF1F5", "group": "#FFFFFF",
+  "button": "#F7F9FB", "button_hover": "#E6EBF2",
+  "disabled": "#F1F3F6", "disabled_text": "#7F8B9B",
+  "scroll": "#B4BECB", "groove": "#D5DBE4",
+  "editor": "#FFFFFF", "grid": "#DDE2EA",
+  "green": "#157F43", "amber": "#9A5B00", "cyan": "#0B7285", "violet": "#6941C6", "red": "#C02626", "blue": "#1D4ED8", "gray": "#475569"
+}

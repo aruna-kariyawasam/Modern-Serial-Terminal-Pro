@@ -1,0 +1,14 @@
+{
+  "name": "dark",
+  "window": "#0F1319", "window_border": "#2A323D",
+  "text": "#D7DEE8", "text_strong": "#F3F6FA", "text_muted": "#8F9BAB",
+  "panel": "#171C24", "panel_border": "#272F3A",
+  "tab": "#0F1319", "tab_selected": "#171C24",
+  "input": "#0F1319", "input_focus": "#0B0E13", "input_border": "#323C4A",
+  "popup": "#1D242E", "dialog": "#0F1319", "group": "#171C24",
+  "button": "#1F2731", "button_hover": "#2A3440",
+  "disabled": "#161B22", "disabled_text": "#687484",
+  "scroll": "#3A4553", "groove": "#2A323D",
+  "editor": "#0B0E13", "grid": "#272F3A",
+  "green": "#3FB968", "amber": "#D9A441", "cyan": "#46B3C2", "violet": "#A78BDB", "red": "#EC6A6A", "blue": "#6BA5FF", "gray": "#AEB8C5"
+}

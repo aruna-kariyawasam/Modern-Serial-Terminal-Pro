@@ -1,0 +1,114 @@
+/* One stylesheet for both themes. @names come from dark.json / light.json.
+   @accent is the accent colour chosen in Settings, @icons the icon folder. */
+
+QWidget { background: transparent; color: @text; font-family: "@font"; font-size: @pt; }
+#centralwidget { background-color: @window; border: 1px solid @window_border; }
+QDialog, QMessageBox { background-color: @dialog; }
+QDialog#Dialog { border: 1px solid @window_border; }
+QFrame, QStackedWidget, QScrollArea { background: transparent; border: none; }
+QToolTip { background-color: @popup; color: @text; border: 1px solid @accent; padding: 5px; }
+
+/* ---- Title bar ---- */
+#titleBarLabel { color: @text_strong; font-weight: 600; }
+#customTitleBar QPushButton { background: transparent; border: none; border-radius: 8px; padding: 0; min-height: 0; }
+#customTitleBar QPushButton:hover { background-color: @button_hover; }
+#customTitleBar QPushButton#titleBarCloseBtn:hover { background-color: #E24B4A; }
+
+/* ---- Panels ---- */
+#topBar, #sendPanel { background-color: @panel; border: 1px solid @panel_border; border-radius: 8px; }
+#statusBarContainer { background: transparent; }
+
+/* ---- Buttons ---- */
+QPushButton { background-color: @button; color: @text; border: 1px solid @input_border; border-radius: 6px; padding: 4px 14px; min-height: 26px; font-weight: 500; }
+QPushButton:hover { background-color: @button_hover; border-color: @accent; }
+QPushButton:pressed, QPushButton:checked { background-color: @accent; color: @on_accent; }
+QPushButton:disabled { background-color: @disabled; color: @disabled_text; border-color: @groove; }
+#connectBtn, #refreshBtn, #settingsBtn, #themeBtn, #clearBtn, #pauseBtn, #logBtn, #sendBtn { min-height: 30px; }
+#connectBtn { color: @green; border-color: @green; }
+#connectBtn[connected="true"] { color: @red; border-color: @red; }
+#logBtn[active="true"] { color: @red; border-color: @red; }
+#sendBtn, #settingsOkBtn { background-color: @accent; color: @on_accent; border-color: @accent; }
+#sendBtn:hover, #settingsOkBtn:hover { background-color: @accent_hover; }
+
+/* ---- Inputs ---- */
+QLineEdit, QComboBox, QSpinBox { background-color: @input; color: @text; border: 1px solid @input_border; border-radius: 6px; padding: 0 10px; min-height: 30px; selection-background-color: @accent; selection-color: @on_accent; }
+QLineEdit:hover, QComboBox:hover, QSpinBox:hover, QLineEdit:focus, QComboBox:focus, QSpinBox:focus { border-color: @accent; }
+QLineEdit:focus, QSpinBox:focus { background-color: @input_focus; }
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled { background-color: @disabled; color: @disabled_text; }
+QComboBox { padding-right: 2px; }
+QComboBox::drop-down { subcontrol-origin: border; subcontrol-position: center right; width: 24px; border: none; }
+QComboBox::down-arrow { image: url("@icons/qss_down_@name.svg"); width: 14px; height: 14px; }
+QComboBox::down-arrow:on { image: url("@icons/qss_up_@name.svg"); }
+QComboBox QAbstractItemView { background-color: @popup; color: @text; border: 1px solid @accent; outline: none; selection-background-color: @accent; selection-color: @on_accent; }
+QMenu { background-color: @popup; color: @text; border: 1px solid @input_border; padding: 4px; }
+QMenu::item { padding: 7px 24px 7px 12px; border-radius: 6px; }
+QMenu::item:selected { background-color: @accent; color: @on_accent; }
+QMenu::item:disabled { color: @disabled_text; }
+QMenu::separator { height: 1px; background: @input_border; margin: 4px 8px; }
+QPushButton::menu-indicator { image: none; width: 0; }
+QSpinBox { padding-right: 24px; }
+QSpinBox::up-button, QSpinBox::down-button { subcontrol-origin: border; width: 22px; border: none; background: transparent; }
+QSpinBox::up-button { subcontrol-position: top right; margin-top: 2px; }
+QSpinBox::down-button { subcontrol-position: bottom right; margin-bottom: 2px; }
+QSpinBox::up-arrow { image: url("@icons/qss_up_@name.svg"); width: 12px; height: 12px; }
+QSpinBox::down-arrow { image: url("@icons/qss_down_@name.svg"); width: 12px; height: 12px; }
+#commandEdit { min-height: 38px; border-radius: 8px; padding: 0 16px; font-family: "@mono"; }
+
+/* ---- Check boxes and switches ---- */
+QCheckBox { spacing: 8px; }
+QCheckBox:disabled { color: @disabled_text; }
+QCheckBox::indicator { width: 18px; height: 18px; border-radius: 5px; background-color: @input; border: 1px solid @text_muted; }
+QCheckBox::indicator:hover { border-color: @accent; }
+QCheckBox::indicator:checked { background-color: @accent; border-color: @accent; image: url("@icons/qss_check.svg"); }
+#autoScrollToggle, #timestampToggle { spacing: 6px; color: @text_muted; }
+#autoScrollToggle:checked, #timestampToggle:checked { color: @text; }
+#autoScrollToggle::indicator, #timestampToggle::indicator { width: 36px; height: 20px; border: none; background: transparent; image: url("@icons/qss_toggle_off_@name.svg"); }
+#autoScrollToggle::indicator:checked, #timestampToggle::indicator:checked { image: url("@icons/qss_toggle_on.svg"); }
+
+/* ---- Text areas, lists, tables ---- */
+QPlainTextEdit { background-color: @editor; color: @text; border: 1px solid @input_border; border-radius: 8px; padding: 8px; font-family: "@mono"; selection-background-color: @accent; selection-color: @on_accent; }
+QPlainTextEdit:focus { border-color: @accent; }
+#chartContainer { background-color: @editor; border: 1px solid @input_border; border-radius: 8px; }
+QListWidget, QTableWidget { background-color: @editor; color: @text; border: 1px solid @input_border; border-radius: 8px; padding: 4px; outline: none; gridline-color: @grid; selection-background-color: @accent; selection-color: @on_accent; }
+QListWidget::item { border-radius: 8px; padding: 6px 8px; }
+QListWidget::item:hover { background-color: @button_hover; }
+QListWidget::item:selected { background-color: @accent; color: @on_accent; }
+QListWidget#navigationList { background-color: @group; }
+QListWidget#navigationList::item { min-height: 28px; margin: 1px; padding: 5px 10px; }
+QHeaderView::section, QTableCornerButton::section { background-color: @popup; color: @text; border: none; border-right: 1px solid @grid; border-bottom: 1px solid @grid; padding: 6px; font-weight: 600; }
+
+/* ---- Tabs ---- */
+QTabWidget::pane { background-color: @panel; border: 1px solid @panel_border; border-radius: 8px; top: 4px; }
+QTabBar::tab { background-color: @tab; color: @text_muted; min-width: 96px; min-height: 30px; padding: 0 14px; margin-right: 4px; border-radius: 8px; border: 1px solid @panel_border; }
+QTabBar::tab:selected { background-color: @tab_selected; color: @text_strong; border-color: @accent; }
+QTabBar::tab:hover:!selected { background-color: @button_hover; }
+
+/* ---- Group boxes ---- */
+QGroupBox { background-color: @group; border: 1px solid @panel_border; border-radius: 8px; margin-top: 24px; padding: 10px 8px 8px 8px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 10px; top: 2px; padding: 0 4px; color: @accent_text; }
+
+/* ---- Scroll bars, splitter, slider, progress ---- */
+QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 0; }
+QScrollBar::handle { background: @scroll; border-radius: 5px; }
+QScrollBar::handle:vertical { min-height: 36px; }
+QScrollBar::handle:horizontal { min-width: 36px; }
+QScrollBar::handle:hover { background: @accent; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+QSplitter::handle { background: transparent; }
+QSlider::groove:horizontal, QSlider::add-page:horizontal { height: 6px; background: @groove; border-radius: 3px; }
+QSlider::sub-page:horizontal { background: @accent; border-radius: 3px; }
+QSlider::handle:horizontal { background: @accent; width: 18px; margin: -6px 0; border-radius: 9px; }
+#progressBar { background-color: @input; border: 1px solid @input_border; border-radius: 5px; min-height: 12px; max-height: 12px; }
+#progressBar::chunk { background-color: @accent; border-radius: 5px; }
+#progressBar[done="true"]::chunk { background-color: @green; }
+
+/* ---- State labels ---- */
+#connectionStateLbl { min-width: 96px; }
+QLabel[state="connected"] { color: @green; font-weight: 600; }
+QLabel[state="busy"] { color: @amber; font-weight: 600; }
+QLabel[state="error"], QLabel[state="disconnected"] { color: @red; font-weight: 600; }
+#lblTX { color: @blue; }
+#lblRX { color: @green; }
+#lblCPUStatusBar, #lblMemoryStatusBar, #lblUptimeStatusBar, #lblTimeStatusBar, QLabel[hint="true"] { color: @text_muted; }

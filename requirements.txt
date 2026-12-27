@@ -1,0 +1,7 @@
+PyQt5==5.15.11
+# Newer Qt 5.15 builds crash on Linux when the font list opens.
+PyQt5-Qt5==5.15.2; sys_platform != "darwin"
+pyserial>=3.5
+psutil>=5.9.0
+pyqtgraph>=0.13.0
+numpy>=1.21.0

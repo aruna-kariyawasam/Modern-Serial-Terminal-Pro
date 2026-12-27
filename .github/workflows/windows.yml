@@ -1,0 +1,44 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - run: pyinstaller modern_serial_terminal_pro.spec --noconfirm
+      - name: Add the licences of the bundled libraries
+        run: python tools/collect_licenses.py "dist/ModernSerialTerminalPro/Third-party licenses"
+      - name: Check that the app starts
+        shell: pwsh
+        run: |
+          $app = Start-Process "dist/ModernSerialTerminalPro/Modern Serial Terminal Pro.exe" -PassThru
+          Start-Sleep 15
+          if ($app.HasExited) { throw "The app closed by itself (code $($app.ExitCode))" }
+          Stop-Process $app
+      - run: Compress-Archive dist/ModernSerialTerminalPro ModernSerialTerminalPro-Windows.zip
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModernSerialTerminalPro-Windows
+          path: dist/ModernSerialTerminalPro
+      - name: Create a draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create "${{ github.ref_name }}" ModernSerialTerminalPro-Windows.zip --draft --title "Modern Serial Terminal Pro ${{ github.ref_name }}" --notes "Unzip the file and run Modern Serial Terminal Pro.exe. Windows may warn about an unknown publisher, because the app is not signed. The source code of this version is attached below."
+        env:
+          GH_TOKEN: ${{ github.token }}
