@@ -19,8 +19,6 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest tests
-        env:
-          QT_QPA_PLATFORM: offscreen
       - run: pyinstaller modern_serial_terminal_pro.spec --noconfirm
       - name: Add the licences of the bundled libraries
         run: python tools/collect_licenses.py "dist/ModernSerialTerminalPro/Third-party licenses"
